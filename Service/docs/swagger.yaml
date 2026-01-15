@@ -1,0 +1,168 @@
+basePath: /chats
+definitions:
+  models.Chat:
+    description: Chat model
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      messages:
+        items:
+          $ref: '#/definitions/models.Message'
+        type: array
+      title:
+        type: string
+    type: object
+  models.Message:
+    description: Message model
+    properties:
+      chatId:
+        type: integer
+      createdAt:
+        type: string
+      id:
+        type: integer
+      text:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: This is a sample server.
+  title: Swagger Example API
+  version: "2.0"
+paths:
+  /chats/:
+    post:
+      consumes:
+      - application/json
+      description: create chat from database
+      parameters:
+      - description: Title
+        in: formData
+        name: title
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Chat'
+        "400":
+          description: Bad request error
+        "404":
+          description: Not found error
+        "405":
+          description: Method not allowed
+        "500":
+          description: Internal server error
+      summary: Create chat
+      tags:
+      - create
+  /chats/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: create chat from database
+      parameters:
+      - description: Chat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Limit
+        in: formData
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Chat'
+        "201":
+          description: no content
+        "400":
+          description: Bad request error
+        "404":
+          description: Not found error
+        "405":
+          description: Method not allowed
+        "500":
+          description: Internal server error
+      summary: Create chat
+      tags:
+      - create
+    post:
+      consumes:
+      - application/json
+      description: create chat from database
+      parameters:
+      - description: Chat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Limit
+        in: formData
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Chat'
+        "201":
+          description: no content
+        "400":
+          description: Bad request error
+        "404":
+          description: Not found error
+        "405":
+          description: Method not allowed
+        "500":
+          description: Internal server error
+      summary: Create chat
+      tags:
+      - create
+  /chats/{id}/messages/:
+    post:
+      consumes:
+      - application/json
+      description: create message from database
+      parameters:
+      - description: Text
+        in: formData
+        name: text
+        required: true
+        type: string
+      - description: Chat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Message'
+        "400":
+          description: Bad request error
+        "404":
+          description: Not found error
+        "405":
+          description: Method not allowed
+        "500":
+          description: Internal server error
+      summary: Create message
+      tags:
+      - create
+swagger: "2.0"
